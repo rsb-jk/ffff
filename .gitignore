@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Test Reports
+reports/
+.coverage
+htmlcov/
+
+# Screenshots (generated)
+screenshots/*.png
+!screenshots/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# Locust
+*.csv
+*.html
+!docs/*.html
+!reports/*.html
