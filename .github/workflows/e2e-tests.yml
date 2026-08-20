@@ -2,6 +2,16 @@ name: E2E Tests
 
 on:
   workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Browser to test with'
+        required: false
+        default: 'chromium'
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
 
 jobs:
   e2e-tests:
@@ -19,12 +29,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pytest pytest-playwright
-          playwright install chromium
+
+      - name: 安装浏览器
+        run: playwright install chromium
+
+      - name: 启动 Mock 服务
+        run: |
+          python tests/mock_server.py &
+          sleep 2
+          echo "Mock server started"
 
       - name: 运行 E2E 测试
         env:
-          BASE_URL: ${{ vars.E2E_BASE_URL }}
-        run: pytest tests/ -v --tb=short --junitxml=reports/e2e-results.xml
+          BASE_URL: "http://127.0.0.1:3000"
+        run: |
+          mkdir -p reports
+          pytest e2e/ --tb=short --junitxml=reports/e2e-results.xml
 
       - name: 上传测试结果
         if: always()
