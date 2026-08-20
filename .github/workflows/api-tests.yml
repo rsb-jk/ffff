@@ -35,7 +35,9 @@ jobs:
           API_BASE_URL: "http://127.0.0.1:8888"
           API_TEST_USER: "super"
           API_TEST_PASS: "Super@2026"
-        run: pytest tests/api/ -v --tb=short --junitxml=reports/api-results.xml
+        run: |
+          mkdir -p reports
+          pytest tests/api/ -v --tb=short --junitxml=reports/api-results.xml
 
       - name: 上传测试结果
         if: always()
